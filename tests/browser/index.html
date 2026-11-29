@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Think Unpack — integration harness</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/scripts/extensions/third-party/st-think-unpack/style.css">
+    <style>
+        body { max-width: 850px; margin: 24px auto; padding: 12px; font: 16px system-ui; color: #eee; background: #242424; }
+        button { cursor: pointer; }
+        .mes { padding: 16px; margin: 12px 0; border: 1px solid #777; }
+        .mes_buttons, .extraMesButtons { display: flex; gap: 16px; align-items: center; }
+        .extraMesButtons { display: none; }
+        .mes.actions-open .extraMesButtons { display: flex; }
+        .mes_button { width: 32px; min-height: 32px; }
+        .fa-box-open::before { content: '📦'; }
+        .fa-rotate-left::before { content: '↶'; }
+        .mes_reasoning, .mes_text { white-space: pre-wrap; overflow-wrap: anywhere; }
+        .mes_reasoning { color: #bbb; }
+        #message_template { display: none; }
+        #notices { min-height: 30px; }
+        textarea { width: 90%; }
+    </style>
+</head>
+<body>
+    <h1>Think Unpack</h1>
+    <p>Изолированный стенд: настоящее расширение, подменённый API SillyTavern.</p>
+    <div id="notices" role="status"></div>
+    <div id="chat"></div>
+    <div id="message_template">
+        <div class="mes" mesid="" is_user="" is_system="">
+            <div class="mes_buttons">
+                <button class="mes_button extraMesButtonsHint" type="button" title="Message Actions">⋯</button>
+                <div class="extraMesButtons"></div>
+            </div>
+            <details class="mes_reasoning_details" open>
+                <summary>Думалка</summary>
+                <div class="mes_reasoning"></div>
+            </details>
+            <div class="mes_text"></div>
+        </div>
+    </div>
+    <script type="module" src="/harness.js"></script>
+</body>
+</html>

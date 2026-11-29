@@ -1,0 +1,13 @@
+{
+    "name": "st-think-unpack",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "test": "node tests/core.test.js",
+        "check": "node --check index.js && node --check core.js"
+    },
+    "engines": {
+        "node": ">=20"
+    }
+}
