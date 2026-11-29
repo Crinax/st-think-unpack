@@ -2,7 +2,7 @@
     "display_name": "Think Unpack",
     "author": "Think Unpack contributors",
     "version": "1.0.0",
-    "minimum_client_version": "1.19.1",
+    "minimum_client_version": "1.15.0",
     "loading_order": 100,
     "requires": [],
     "optional": [],

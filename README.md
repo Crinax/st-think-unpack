@@ -1,6 +1,6 @@
 # Think Unpack
 
-Расширение для SillyTavern **1.19.1 и новее**. Добавляет в действия сообщения за тремя точками кнопку **«Разобрать think»** (значок открытой коробки).
+Расширение для SillyTavern **1.15.0 и новее**. Добавляет в действия сообщения за тремя точками кнопку **«Разобрать think»** (значок открытой коробки).
 
 Расширение работает только по нажатию. Получение ответа, открытие чата и переключение свайпов сами по себе ничего не преобразуют.
 
@@ -68,6 +68,8 @@ python3 tests/browser/server.py
 
 Откройте `http://127.0.0.1:8765/` для ручной проверки или `http://127.0.0.1:8765/?smoke=1` для автоматической проверки интерфейса (результат появится сверху). Стенд загружает настоящий `index.js` расширения и подменяет только API приложения. Он не подключается к моделям и не меняет данные установленного SillyTavern. Проверки с реальным сервером и провайдером не заменяются стендом.
 
-Сверка интеграции выполнена по исходникам SillyTavern 1.19.1: [действия сообщения и шаблон](https://github.com/SillyTavern/SillyTavern/blob/1.19.1/public/index.html), [синхронизация свайпов и сохранение](https://github.com/SillyTavern/SillyTavern/blob/1.19.1/public/script.js), [события и автопарсер reasoning](https://github.com/SillyTavern/SillyTavern/blob/1.19.1/public/scripts/reasoning.js).
+Минимальная версия **1.15.0** выбрана по доступности используемых API: [isGenerating, swipeState и syncMesToSwipe](https://github.com/SillyTavern/SillyTavern/blob/1.15.0/public/script.js), [SWIPE_STATE](https://github.com/SillyTavern/SillyTavern/blob/1.15.0/public/scripts/constants.js), [контекст расширений](https://github.com/SillyTavern/SillyTavern/blob/1.15.0/public/scripts/st-context.js) и [события редактирования](https://github.com/SillyTavern/SillyTavern/blob/1.15.0/public/scripts/events.js). В 1.14.0 ещё отсутствуют используемые экспорты `isGenerating`, `swipeState` и `SWIPE_STATE`; поддержка этой версии потребует адаптации к старому API. Совместимость с 1.15.0 проверена по исходникам, без запуска полноценного сервера этой версии.
+
+Сверка исходной реализации выполнена также по исходникам SillyTavern 1.19.1: [действия сообщения и шаблон](https://github.com/SillyTavern/SillyTavern/blob/1.19.1/public/index.html), [синхронизация свайпов и сохранение](https://github.com/SillyTavern/SillyTavern/blob/1.19.1/public/script.js), [события и автопарсер reasoning](https://github.com/SillyTavern/SillyTavern/blob/1.19.1/public/scripts/reasoning.js).
 
 Сохранение выполняется штатной функцией SillyTavern. Она может сама перехватывать ошибки сервера без отклонения Promise: уведомление расширения о применении не является независимым подтверждением записи на диск. При ошибке соединения ориентируйтесь также на уведомления и журнал SillyTavern.
